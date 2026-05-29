@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sizzle Security</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* ========================= */
+/* RESET */
+/* ========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    overflow-x:hidden;
+    color:white;
+
+    /* WEBSITE BACKGROUND IMAGE */
+
+    background-image:url('https://cdn.discordapp.com/attachments/1509100512996495483/1509862683917287477/download_4.jpg?ex=6a1ab8b3&is=6a196733&hm=235043b125d283d11c3897043b684ece4eeb1a23e88e0df0b12b6e5f4e9fb250&');
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+}
+
+/* DARK OVERLAY */
+
+body::before{
+    content:'';
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.60);
+    backdrop-filter:blur(3px);
+    z-index:-1;
+}
+
+/* ========================= */
+/* NAVBAR */
+/* ========================= */
+
+nav{
+    width:100%;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:fixed;
+    top:0;
+    z-index:999;
+    background:rgba(0,0,0,0.25);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.logo img{
+    width:58px;
+    height:58px;
+    border-radius:50%;
+    border:3px solid #ffb7ff;
+    box-shadow:0 0 25px rgba(255,183,255,0.5);
+}
+
+.logo h1{
+    font-size:1.5rem;
+    font-weight:800;
+}
+
+/* NAV BUTTONS */
+
+.nav-buttons{
+    display:flex;
+    gap:16px;
+}
+
+.nav-buttons a{
+    text-decoration:none;
+    padding:14px 26px;
+    border-radius:16px;
+    font-weight:700;
+    transition:0.3s;
+}
+
+.invite-btn{
+    background:linear-gradient(45deg,#ff78d6,#9d7dff);
+    color:white;
+    box-shadow:0 10px 35px rgba(255,120,214,0.35);
+}
+
+.server-btn{
+    background:rgba(255,255,255,0.08);
+    color:white;
+    border:1px solid rgba(255,255,255,0.12);
+}
+
+.nav-buttons a:hover{
+    transform:translateY(-4px);
+}
+
+/* ========================= */
+/* HERO */
+/* ========================= */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:70px;
+    padding:170px 8% 100px;
+    flex-wrap:wrap;
+}
+
+/* LEFT SIDE */
+
+.left{
+    flex:1;
+    min-width:320px;
+}
+
+.tag{
+    display:inline-block;
+    padding:10px 18px;
+    border-radius:999px;
+    background:rgba(255,255,255,0.10);
+    border:1px solid rgba(255,255,255,0.15);
+    color:#ffd7ff;
+    margin-bottom:25px;
+    font-weight:600;
+    backdrop-filter:blur(10px);
+}
+
+.left h2{
+    font-size:5rem;
+    line-height:1.05;
+    margin-bottom:25px;
+    font-weight:800;
+}
+
+.left h2 span{
+    background:linear-gradient(to right,#ff9ce8,#bca6ff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.left p{
+    color:#ececff;
+    line-height:1.9;
+    font-size:1.08rem;
+    max-width:650px;
+    margin-bottom:35px;
+}
+
+/* HERO BUTTONS */
+
+.hero-buttons{
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+}
+
+.hero-buttons a{
+    text-decoration:none;
+    padding:18px 34px;
+    border-radius:18px;
+    font-weight:700;
+    transition:0.3s;
+}
+
+.hero-invite{
+    background:linear-gradient(45deg,#ff78d6,#9d7dff);
+    color:white;
+    box-shadow:0 10px 35px rgba(255,120,214,0.45);
+}
+
+.hero-server{
+    background:rgba(255,255,255,0.08);
+    color:white;
+    border:1px solid rgba(255,255,255,0.12);
+    backdrop-filter:blur(12px);
+}
+
+.hero-buttons a:hover{
+    transform:translateY(-5px) scale(1.03);
+}
+
+/* ========================= */
+/* BOT CARD */
+/* ========================= */
+
+.right{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    min-width:320px;
+}
+
+.bot-card{
+    width:430px;
+    border-radius:35px;
+    overflow:hidden;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.10);
+    backdrop-filter:blur(15px);
+    box-shadow:0 25px 60px rgba(0,0,0,0.35);
+}
+
+.banner{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+
+.card-content{
+    position:relative;
+    padding:95px 35px 35px;
+    text-align:center;
+}
+
+.bot-pfp{
+    width:145px;
+    height:145px;
+    border-radius:50%;
+    position:absolute;
+    top:-72px;
+    left:50%;
+    transform:translateX(-50%);
+    border:6px solid #171728;
+    box-shadow:0 10px 35px rgba(255,120,214,0.5);
+}
+
+.card-content h3{
+    font-size:2rem;
+    margin-bottom:10px;
+}
+
+.status{
+    color:#98ffb3;
+    font-weight:700;
+    margin-bottom:18px;
+}
+
+.card-content p{
+    color:#ececff;
+    line-height:1.8;
+    margin-bottom:28px;
+}
+
+.card-buttons{
+    display:flex;
+    justify-content:center;
+    gap:14px;
+    flex-wrap:wrap;
+}
+
+.card-buttons a{
+    text-decoration:none;
+    padding:14px 24px;
+    border-radius:15px;
+    font-weight:700;
+    transition:0.3s;
+}
+
+.card-invite{
+    background:linear-gradient(45deg,#ff78d6,#9d7dff);
+    color:white;
+}
+
+.card-server{
+    background:rgba(255,255,255,0.08);
+    color:white;
+    border:1px solid rgba(255,255,255,0.12);
+}
+
+.card-buttons a:hover{
+    transform:translateY(-4px);
+}
+
+/* ========================= */
+/* FEATURES */
+/* ========================= */
+
+.features{
+    padding:30px 8% 100px;
+}
+
+.section-title{
+    text-align:center;
+    font-size:3rem;
+    margin-bottom:60px;
+    font-weight:800;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.box{
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.10);
+    backdrop-filter:blur(14px);
+    padding:35px;
+    border-radius:28px;
+    transition:0.3s;
+}
+
+.box:hover{
+    transform:translateY(-8px);
+    box-shadow:0 15px 35px rgba(0,0,0,0.25);
+}
+
+.box h4{
+    font-size:1.3rem;
+    margin-bottom:15px;
+}
+
+.box p{
+    color:#ececff;
+    line-height:1.8;
+}
+
+/* ========================= */
+/* FOOTER */
+/* ========================= */
+
+footer{
+    text-align:center;
+    padding:40px;
+    color:#ddddff;
+}
+
+/* ========================= */
+/* MOBILE */
+/* ========================= */
+
+@media(max-width:1000px){
+
+.hero{
+    flex-direction:column;
+    text-align:center;
+}
+
+.left h2{
+    font-size:3rem;
+}
+
+.hero-buttons{
+    justify-content:center;
+}
+
+}
+
+@media(max-width:650px){
+
+nav{
+    flex-direction:column;
+    gap:18px;
+}
+
+.left h2{
+    font-size:2.3rem;
+}
+
+.bot-card{
+    width:100%;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ========================= -->
+<!-- NAVBAR -->
+<!-- ========================= -->
+
+<nav>
+
+<div class="logo">
+
+<img src="https://cdn.discordapp.com/attachments/1509100512996495483/1509862580015988776/ChatGPT_Image_May_29_2026_12_37_35_PM.png?ex=6a1ab89a&is=6a19671a&hm=5c1df24eef502ae24824bccdd74c35c4759ed7c37cd98c655f7c13fb2c9e6c8c&">
+
+<h1>Sizzle Security</h1>
+
+</div>
+
+<div class="nav-buttons">
+
+<a class="server-btn"
+href="https://discord.gg/NdZC7zmMmm"
+target="_blank">
+Join Server
+</a>
+
+<a class="invite-btn"
+href="https://discord.com/oauth2/authorize?client_id=1509816248815587522&permissions=8&integration_type=0&scope=bot+applications.commands"
+target="_blank">
+Invite Bot
+</a>
+
+</div>
+
+</nav>
+
+<!-- ========================= -->
+<!-- HERO -->
+<!-- ========================= -->
+
+<section class="hero">
+
+<!-- LEFT -->
+
+<div class="left">
+
+<div class="tag">
+💖 Cute • Secure • Peaceful
+</div>
+
+<h2>
+Meet <span>Sizzle Security</span>
+</h2>
+
+<p>
+The cutest way to protect your Discord server.
+Advanced anti-nuke protection, captcha systems,
+DM verification, one click verification and powerful
+security tools combined into one peaceful experience.
+</p>
+
+<div class="hero-buttons">
+
+<a class="hero-invite"
+href="https://discord.com/oauth2/authorize?client_id=1509816248815587522&permissions=8&integration_type=0&scope=bot+applications.commands"
+target="_blank">
+Invite Sizzle
+</a>
+
+<a class="hero-server"
+href="https://discord.gg/NdZC7zmMmm"
+target="_blank">
+Support Server
+</a>
+
+</div>
+
+</div>
+
+<!-- RIGHT -->
+
+<div class="right">
+
+<div class="bot-card">
+
+<img class="banner"
+src="https://cdn.discordapp.com/attachments/1509100512996495483/1509862683917287477/download_4.jpg?ex=6a1ab8b3&is=6a196733&hm=235043b125d283d11c3897043b684ece4eeb1a23e88e0df0b12b6e5f4e9fb250&">
+
+<div class="card-content">
+
+<img class="bot-pfp"
+src="https://cdn.discordapp.com/attachments/1509100512996495483/1509862580015988776/ChatGPT_Image_May_29_2026_12_37_35_PM.png?ex=6a1ab89a&is=6a19671a&hm=5c1df24eef502ae24824bccdd74c35c4759ed7c37cd98c655f7c13fb2c9e6c8c&">
+
+<h3>Sizzle Security</h3>
+
+<div class="status">
+● Online & Protecting Servers
+</div>
+
+<p>
+Simple. Heaven vibes. Cute protection for every Discord community.
+</p>
+
+<div class="card-buttons">
+
+<a class="card-invite"
+href="https://discord.com/oauth2/authorize?client_id=1509816248815587522&permissions=8&integration_type=0&scope=bot+applications.commands"
+target="_blank">
+Invite
+</a>
+
+<a class="card-server"
+href="https://discord.gg/NdZC7zmMmm"
+target="_blank">
+Discord
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- FEATURES -->
+<!-- ========================= -->
+
+<section class="features">
+
+<h2 class="section-title">
+Powerful Features
+</h2>
+
+<div class="grid">
+
+<div class="box">
+<h4>🛡️ Anti Nuke</h4>
+<p>
+Automatically blocks dangerous actions, mass bans and channel deletes instantly.
+</p>
+</div>
+
+<div class="box">
+<h4>🤖 Captcha Verification</h4>
+<p>
+Advanced captcha systems protect your server from spam bots and fake accounts.
+</p>
+</div>
+
+<div class="box">
+<h4>💌 DM Verification</h4>
+<p>
+Users can verify directly through DMs for safer and cleaner verification.
+</p>
+</div>
+
+<div class="box">
+<h4>⚡ One Click Verification</h4>
+<p>
+Fast and simple verification system with only one button click.
+</p>
+</div>
+
+<div class="box">
+<h4>🔒 Raid Protection</h4>
+<p>
+Detects raids and suspicious joins before they damage your server.
+</p>
+</div>
+
+<div class="box">
+<h4>☁️ Peaceful Design</h4>
+<p>
+Cute aesthetic mixed with modern powerful security systems.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- FOOTER -->
+<!-- ========================= -->
+
+<footer>
+© 2026 Sizzle Security • Made with 💖
+</footer>
+
+</body>
+</html>
